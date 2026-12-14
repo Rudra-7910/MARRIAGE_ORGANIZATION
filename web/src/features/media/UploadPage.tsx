@@ -4,24 +4,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Brand } from "../../components/ui/Brand";
 import { Icon } from "../../components/ui/Icon";
 import { apiMessage } from "../../lib/api";
-import {
-  authorizeUpload,
-  completeUpload,
-  getUploadInfo,
-  putPhoto,
-  renewUpload,
-} from "../../lib/media";
-import type { AuthorizedUpload } from "../../lib/media";
-
-type UploadItem = {
-  id: string;
-  file: File;
-  state: "ready" | "uploading" | "checking" | "pending" | "failed";
-  percent: number;
-  error: string;
-  authorized?: AuthorizedUpload;
-  uploaded: boolean;
-};
+import { getUploadInfo } from "../../lib/media";
+import { uploadPhoto, type UploadItem } from "./upload-photo";
 
 export function UploadPage() {
   const { publicId = "" } = useParams();
@@ -107,8 +91,6 @@ export function UploadPage() {
     request.current = controller;
     for (const item of selected) {
       if (controller.signal.aborted) break;
-      let authorized = item.authorized;
-      let uploaded = item.uploaded;
       function update(changes: Partial<UploadItem>) {
         setItems((current) =>
           current.map((value) =>
@@ -116,59 +98,7 @@ export function UploadPage() {
           ),
         );
       }
-      try {
-        update({
-          state: uploaded ? "checking" : "uploading",
-          error: "",
-          percent: uploaded ? 100 : 0,
-        });
-        if (!authorized) {
-          authorized = await authorizeUpload(
-            publicId,
-            token,
-            item.file,
-            controller.signal,
-          );
-          update({ authorized });
-        } else if (!uploaded) {
-          authorized = await renewUpload(
-            publicId,
-            token,
-            authorized.id,
-            controller.signal,
-          );
-          update({ authorized });
-        }
-        if (!uploaded) {
-          await putPhoto(
-            authorized,
-            item.file,
-            (percent) => update({ percent }),
-            controller.signal,
-          );
-          uploaded = true;
-          update({ uploaded: true, state: "checking", percent: 100 });
-        }
-        const result = await completeUpload(
-          publicId,
-          token,
-          authorized.id,
-          controller.signal,
-        );
-        if (result.state !== "pending")
-          throw new Error("We couldn’t confirm this photo. Please try again.");
-        update({ state: "pending", error: "" });
-      } catch (error) {
-        if (controller.signal.aborted) break;
-        // A retry renews this authorization without reserving another photo slot.
-        // A completed PUT is retained, so retrying confirmation never uploads it twice.
-        update({
-          state: "failed",
-          error: apiMessage(error),
-          uploaded,
-          authorized,
-        });
-      }
+      await uploadPhoto(item, publicId, token, controller.signal, update);
     }
     if (!controller.signal.aborted) {
       setBusy(false);
@@ -412,9 +342,7 @@ export function UploadPage() {
           </>
         )}
       </main>
-      <footer className="media-upload-footer">
-        Make My Marriage
-      </footer>
+      <footer className="media-upload-footer">Make My Marriage</footer>
     </div>
   );
 }

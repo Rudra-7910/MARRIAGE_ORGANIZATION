@@ -1,3 +1,4 @@
+import { testFetch as fetch, testEmailSender } from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { test } from "node:test";
@@ -12,7 +13,9 @@ test("HTTP foundation handles health, unknown routes, and invalid bodies", async
     "isolated-health-test-session-secret-at-least-32-characters";
   process.env.APP_ORIGIN = "http://127.0.0.1:3000";
   process.env.TRUST_PROXY_CIDRS = "";
-  const { createApp } = await import("../../app.js");
+  const { createApp: createBaseApp } = await import("../../app.js");
+    const createApp: typeof createBaseApp = (options = {}) =>
+      createBaseApp({ ...options, sendEmail: testEmailSender(options.sendEmail) });
   const server = createServer(createApp());
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
 

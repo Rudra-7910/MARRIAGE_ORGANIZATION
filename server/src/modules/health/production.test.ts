@@ -1,3 +1,4 @@
+import { testFetch as fetch, testEmailSender } from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
@@ -28,7 +29,9 @@ test("one Express origin serves SPA routes, safe assets and JSON-only API errors
     path.join(directory, "assets", "app-123.js"),
     "console.log('bundled')",
   );
-  const { createApp } = await import("../../app.js");
+  const { createApp: createBaseApp } = await import("../../app.js");
+    const createApp: typeof createBaseApp = (options = {}) =>
+      createBaseApp({ ...options, sendEmail: testEmailSender(options.sendEmail) });
   const server = createServer(createApp({ webRoot: directory }));
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   t.after(async () => {

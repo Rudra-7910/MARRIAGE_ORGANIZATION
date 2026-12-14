@@ -1,0 +1,206 @@
+.dash-mobile-menu,
+.dash-backdrop {
+  display: none;
+}
+.dash-content {
+  max-width: 1320px;
+  min-height: calc(100dvh - 152px);
+  margin-inline: auto;
+  padding: 36px var(--space-xl) var(--space-14);
+}
+.dash-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-8);
+}
+.dash-page-heading h1 {
+  font: 700 28px/1.25 var(--font-body);
+  letter-spacing: -0.8px;
+  margin-block: 0 var(--space-sm);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.dash-page-heading p,
+.dash-section-heading p {
+  font-size: 14px;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+.dash-card {
+  min-width: 0;
+  background: var(--color-white);
+  border: 1px solid var(--dash-line);
+  border-radius: 16px;
+  margin-bottom: var(--space-lg);
+  overflow: clip;
+}
+.dash-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+.dash-card-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font: 700 17px/1.4 var(--font-body);
+  letter-spacing: -0.3px;
+}
+.dash-card-heading h2 .icon {
+  width: 17px;
+  height: 17px;
+  color: inherit;
+}
+.dash-card-heading p {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: var(--space-xs);
+}
+.dash-card-body {
+  padding: var(--space-lg);
+}
+.dash-card-body > p {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.dash-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: 6px;
+  color: var(--color-forest);
+  background: var(--color-sage);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.dash-badge .icon {
+  width: 14px;
+  height: 14px;
+}
+.dash-badge.sand {
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+}
+.dash-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  color: var(--color-forest);
+  font-size: 13px;
+  font-weight: 700;
+}
+.dash-inline-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dash-inline-link .icon {
+  width: 16px;
+  height: 16px;
+}
+.dash-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-bottom: var(--space-lg);
+}
+.dash-section-heading h2 {
+  font: 700 20px/1.3 var(--font-body);
+  margin-bottom: var(--space-xs);
+}
+.dash-table-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+.dash-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.dash-table th {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-paper);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-rule);
+  white-space: nowrap;
+}
+.dash-table td {
+  padding: var(--space-5) var(--space-lg);
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: middle;
+}
+.dash-table tr:last-child td {
+  border-bottom: 0;
+}
+.dash-table tbody tr:hover {
+  background: var(--color-paper);
+}
+.dash-table strong {
+  font-weight: 700;
+}
+.dash-empty-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-14) var(--space-lg);
+  text-align: center;
+}
+.dash-empty-symbol {
+  display: block;
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+.dash-empty-symbol .icon {
+  width: 28px;
+  height: 28px;
+}
+.dash-empty-section h2 {
+  max-width: 26ch;
+  font: 400 30px/1.15 var(--font-display);
+  margin: 0 auto var(--space-md);
+}
+.dash-empty-section p {
+  font-size: 14px;
+  color: var(--color-muted);
+  max-width: 46ch;
+  margin: 0 auto var(--space-5);
+}
+.dash-location {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.dash-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.dash-footer > span:first-child {
+  font-weight: 700;
+}

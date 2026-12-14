@@ -18,7 +18,7 @@ export function SiteFooter({
           <div className="footer-links">
             <div>
               <span>Explore</span>
-              <a href="#features">The workspace</a>
+              <a href="#features">Features</a>
               <a href="#how-it-works">How it works</a>
               <a href="/app/setup">Your wedding workspace</a>
             </div>

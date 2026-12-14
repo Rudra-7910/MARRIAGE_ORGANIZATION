@@ -1,3 +1,7 @@
+import {
+  testFetch as fetch,
+  testEmailSender,
+} from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
@@ -26,7 +30,7 @@ test(
     await connectDatabase();
     const app = express();
     app.use(express.json());
-    app.use("/api/v1/auth", createAuthRouter());
+    app.use("/api/v1/auth", createAuthRouter(testEmailSender()));
     app.use("/api/v1/weddings/current/budget", createFinanceRouter());
     app.use("/api/v1", createWeddingRouter());
     app.use(errorHandler);

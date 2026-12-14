@@ -1,3 +1,4 @@
+import { testFetch as fetch, testEmailSender } from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { test } from "node:test";
@@ -16,7 +17,9 @@ test(
     process.env.APP_ORIGIN = "http://127.0.0.1:3000";
     const { connectDatabase, disconnectDatabase } =
       await import("../../config/database.js");
-    const { createApp } = await import("../../app.js");
+    const { createApp: createBaseApp } = await import("../../app.js");
+    const createApp: typeof createBaseApp = (options = {}) =>
+      createBaseApp({ ...options, sendEmail: testEmailSender(options.sendEmail) });
     const { User } = await import("./user.model.js");
     await connectDatabase();
     const server = createServer(createApp());

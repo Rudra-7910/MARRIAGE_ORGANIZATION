@@ -1,0 +1,236 @@
+.dash-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: min(100%, 420px);
+  min-height: 48px;
+  padding-inline: var(--space-md);
+  background: var(--color-white);
+  border: 1px solid var(--color-muted);
+  border-radius: 8px;
+}
+.dash-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+.dash-search:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.dash-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+.dash-tabs button {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  font-size: 13px;
+}
+.dash-tabs button:hover {
+  border-color: var(--color-muted);
+}
+.dash-tabs button.is-active {
+  background: var(--color-forest);
+  color: var(--color-white);
+  border-color: var(--color-forest);
+}
+.dash-section-heading .dash-tabs {
+  margin: 0;
+}
+.dash-nearby-section {
+  margin-block: var(--space-xl);
+}
+.dash-nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.dash-nearby-card {
+  min-width: 0;
+  overflow: clip;
+  border-radius: 12px;
+  background: var(--color-white);
+  border: 1px solid var(--color-rule);
+}
+.dash-nearby-card:hover {
+  border-color: var(--color-forest);
+}
+.dash-nearby-card img {
+  width: 100%;
+  height: 144px;
+  object-fit: cover;
+}
+.dash-nearby-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+}
+.dash-nearby-card > div > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dash-nearby-card .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--color-muted);
+}
+.dash-access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.dash-access-grid > section {
+  padding: var(--space-lg);
+}
+.dash-access-grid .icon {
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+}
+.dash-access-grid h2 {
+  font: 700 17px/1.4 var(--font-body);
+  margin-bottom: var(--space-sm);
+}
+.dash-access-grid p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.dash-website-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+}
+.dash-button-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.dash-website-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: var(--space-lg);
+}
+.dash-website-checklist li {
+  display: flex;
+  align-items: start;
+  gap: var(--space-sm);
+  font-size: 14px;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+.dash-website-checklist .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: var(--space-2xs);
+  color: var(--color-forest);
+}
+.dash-sync-note {
+  display: flex;
+  align-items: start;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+}
+.dash-sync-note .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: var(--space-2xs);
+}
+.dash-website-preview {
+  position: sticky;
+  top: 112px;
+  overflow: clip;
+  background: var(--color-clay-soft);
+  border-radius: 120px 120px 16px 16px;
+}
+.dash-preview-browser {
+  padding: var(--space-xl) var(--space-lg) 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.dash-preview-invitation {
+  text-align: center;
+  padding: var(--space-8) var(--space-lg) var(--space-xl);
+}
+.dash-preview-invitation > span {
+  display: block;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.dash-preview-invitation h2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-8) auto;
+  font: 400 44px/1.08 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.dash-preview-invitation h2 span {
+  font-size: 28px;
+}
+.dash-preview-invitation p {
+  font-size: 15px;
+  color: var(--color-muted);
+  margin-block: var(--space-sm);
+}
+.dash-preview-invitation p:first-of-type {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.dash-preview-invitation strong {
+  display: block;
+  margin-top: var(--space-lg);
+  font-size: 16px;
+}
+.dash-preview-invitation > span:last-child {
+  font: 400 26px/1.3 var(--font-display);
+  margin-top: var(--space-8);
+  color: var(--color-clay);
+}
+.dash-website-preview > .dash-inline-link {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+.organizer-shell .wedding-form {
+  max-width: 1100px;
+}
+.celebration-sync-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md) var(--space-5);
+  border-radius: 8px;
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+  font-size: 13px;
+}
+.celebration-sync-notice button {
+  min-height: 44px;
+  text-decoration: underline;
+}

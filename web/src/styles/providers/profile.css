@@ -1,0 +1,179 @@
+.provider-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-lg);
+}
+.provider-profile-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+.provider-profile-intro h1 {
+  font-size: var(--text-display-s);
+  max-width: 24ch;
+  margin-block: var(--space-sm) var(--space-md);
+  text-wrap: balance;
+}
+.provider-profile-rating {
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.provider-profile-rating strong {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.provider-profile-rating strong > span {
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+.provider-profile-rating p {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-xs);
+}
+.provider-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.48fr);
+  align-items: start;
+  gap: var(--space-xl);
+}
+.provider-profile-content {
+  min-width: 0;
+}
+.provider-profile-photo {
+  margin: 0;
+}
+.provider-profile-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+}
+.provider-profile-photo figcaption {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  margin-top: var(--space-xs);
+}
+.provider-profile-section {
+  padding-top: var(--space-xl);
+}
+.provider-profile-section h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-lg);
+  text-wrap: balance;
+}
+.provider-profile-section p {
+  font-size: var(--text-md);
+  line-height: 1.8;
+}
+.provider-profile-section .provider-help {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.provider-preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.provider-portfolio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.provider-portfolio a {
+  display: block;
+  border-radius: var(--radius-card);
+}
+.provider-portfolio img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+.provider-contact-panel {
+  position: sticky;
+  top: var(--space-lg);
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+.provider-contact-panel h2 {
+  font-size: var(--text-2xl);
+  text-wrap: balance;
+  margin-bottom: var(--space-sm);
+}
+.provider-contact-panel > p {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+.provider-contact-panel > .ws-primary {
+  width: 100%;
+  justify-content: center;
+}
+.provider-contact-panel dl {
+  display: grid;
+  gap: var(--space-lg);
+  margin-block: var(--space-lg);
+}
+.provider-contact-panel dt {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  margin-bottom: var(--space-xs);
+}
+.provider-contact-panel dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.provider-add-section {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+}
+.provider-add-section h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: var(--space-sm);
+}
+.provider-add-section p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+.provider-add-section .provider-success {
+  color: var(--color-forest);
+}
+.provider-contact-panel > .ws-text-link:last-child {
+  margin-top: var(--space-md);
+}
+.provider-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.provider-section-heading > span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.provider-review-empty {
+  padding-block: var(--space-lg);
+  color: var(--color-muted);
+}

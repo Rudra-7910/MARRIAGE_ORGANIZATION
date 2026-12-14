@@ -1,3 +1,4 @@
+import { testFetch as fetch, testEmailSender } from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -22,7 +23,9 @@ test(
     });
     const { connectDatabase, disconnectDatabase } =
       await import("../../config/database.js");
-    const { createApp } = await import("../../app.js");
+    const { createApp: createBaseApp } = await import("../../app.js");
+    const createApp: typeof createBaseApp = (options = {}) =>
+      createBaseApp({ ...options, sendEmail: testEmailSender(options.sendEmail) });
     const { attachRealtime } = await import("../../config/realtime.js");
     const { User } = await import("./user.model.js");
     const { Family, Wedding } = await import("../weddings/wedding.models.js");

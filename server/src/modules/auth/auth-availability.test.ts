@@ -1,3 +1,4 @@
+import { testFetch as fetch, testEmailSender } from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createServer } from "node:http";
@@ -43,7 +44,9 @@ test(
     await mongoose.disconnect();
     const { connectDatabase, getDatabaseStatus } =
       await import("../../config/database.js");
-    const { createApp } = await import("../../app.js");
+    const { createApp: createBaseApp } = await import("../../app.js");
+    const createApp: typeof createBaseApp = (options = {}) =>
+      createBaseApp({ ...options, sendEmail: testEmailSender(options.sendEmail) });
     const app = createApp();
     assert.equal(app.get("trust proxy"), false);
     server = createServer(app);

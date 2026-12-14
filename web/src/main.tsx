@@ -5,6 +5,7 @@ import "./styles/weddings.css";
 import "./styles/dashboard.css";
 import "./styles/invitations.css";
 import "./styles/celebration.css";
+import "./styles/home.css";
 import "./styles/planning.css";
 import "./styles/guest.css";
 import "./styles/providers.css";

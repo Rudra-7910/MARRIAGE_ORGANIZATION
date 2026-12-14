@@ -1,0 +1,125 @@
+.announcements-page {
+  min-width: 0;
+}
+.announcement-list {
+  border-top: 1px solid var(--color-rule);
+}
+.announcement-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+.announcement-copy {
+  min-width: 0;
+  flex: 1;
+}
+.announcement-row h2 {
+  font-size: var(--text-2xl);
+  margin-block: var(--space-md);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.announcement-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.announcement-state {
+  padding: var(--space-2xs) var(--space-sm);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border-radius: var(--radius-control);
+}
+.announcement-state.is-published {
+  background: var(--color-sage);
+  color: var(--color-forest);
+}
+.announcement-body {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--color-ink-2);
+  max-width: 65ch;
+  line-height: 1.65;
+}
+.announcement-audience {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-lg);
+}
+.announcement-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.announcement-form textarea {
+  resize: vertical;
+  min-height: 144px;
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  background: var(--color-white);
+  font: 400 var(--text-md)/1.6 var(--font-body);
+}
+.announcement-audience-fields,
+.announcement-function-fields {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  padding: var(--space-lg) 0 0;
+  margin: 0;
+}
+.announcement-form legend {
+  padding: 0 var(--space-sm) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.announcement-form
+  :is(.announcement-audience-fields, .announcement-function-fields)
+  label,
+.announcement-form .announcement-publish {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 44px;
+  font-weight: 400;
+  font-size: var(--text-md);
+}
+.announcement-form :is(input[type="radio"], input[type="checkbox"]) {
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+  margin: var(--space-2xs) 0 0;
+  accent-color: var(--color-forest);
+  flex-shrink: 0;
+}
+.announcement-error {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--color-danger);
+  padding: var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-danger-soft);
+}
+.announcement-form textarea:focus-visible,
+.announcements-page :is(a, button, input):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@media (max-width: 850px) {
+  .announcement-row {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+}
+

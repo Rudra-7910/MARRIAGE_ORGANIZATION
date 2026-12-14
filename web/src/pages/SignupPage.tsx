@@ -1,3 +1,4 @@
+import { OtpVerification } from "../features/auth/OtpVerification";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { inviteTokenFromState } from "../lib/team";
@@ -78,15 +79,22 @@ export function SignupPage() {
   } = useForm<SignupValues>({ resolver: zodResolver(signupSchema) });
   const mutation = useMutation({
     mutationFn: signup,
-    onSuccess: (user) => {
-      queryClient.clear();
-      queryClient.setQueryData(["auth-user"], user);
-      navigate(
-        teamInviteToken ? "/team-invites#" + teamInviteToken : returnTo,
-        { replace: true },
-      );
-    },
   });
+  if (mutation.data)
+    return (
+      <OtpVerification
+        email={mutation.data.email}
+        onBack={() => mutation.reset()}
+        onVerified={(user) => {
+          queryClient.clear();
+          queryClient.setQueryData(["auth-user"], user);
+          navigate(
+            teamInviteToken ? "/team-invites#" + teamInviteToken : returnTo,
+            { replace: true },
+          );
+        }}
+      />
+    );
   return (
     <div className="login-page">
       <header className="login-header">

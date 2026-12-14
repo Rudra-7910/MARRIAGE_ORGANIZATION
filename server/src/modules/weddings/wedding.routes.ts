@@ -1,137 +1,18 @@
-import type { WeddingDocument, FamilyDocument } from "./wedding.models.js";
 import { Router } from "express";
 import mongoose from "mongoose";
 import { z } from "zod";
-import { isPossiblePhoneNumber } from "libphonenumber-js";
 import { Family, Wedding, canOrganize, roleFor } from "./wedding.models.js";
 import { requireUser } from "../../middleware/wedding-access.js";
 import { createSessionMiddleware, checkCsrf } from "../auth/auth.session.js";
 import { httpError } from "../../middleware/error-handler.js";
 import { hasScheduleConflict } from "../planning/planning.schema.js";
-
-const familyInput = z
-  .object({
-    name: z.string().trim().min(2).max(100),
-    side: z.enum(["Bride", "Groom", "Both"]),
-  })
-  .strict();
-
-  
-const weddingInput = z
-  .object({
-    brideName: z.string().trim().min(1).max(80),
-    groomName: z.string().trim().min(1).max(80),
-    date: z.iso.date(),
-    startTime: z.iso.time({
-      precision: -1,
-      error: "Enter a valid ceremony time.",
-    }),
-    endTime: z.union([z.literal(""), z.iso.time({ precision: -1 })]),
-    venue: z.string().trim().min(2).max(160),
-    address: z.string().trim().min(5).max(500),
-    city: z.string().trim().min(2).max(100),
-    googlePlaceId: z.string().trim().max(300).default(""),
-    latitude: z.number().min(-90).max(90).nullable(),
-    longitude: z.number().min(-180).max(180).nullable(),
-    contactRole: z.string().trim().min(2).max(100),
-    phone: z.string().trim().max(20).refine(
-        (value) => isPossiblePhoneNumber(value, "IN"),
-        "Enter a valid contact phone number.",
-      ),
-    welcome: z.string().trim().max(1000),
-    youtube: z.string().trim().max(300).pipe(z.union([
-          z.literal(""),
-          z.url({
-            protocol: /^https$/,
-            // This is our YouTube-only business rule, not a handwritten URL parser.
-            hostname: /^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/,
-            error: "Use an HTTPS YouTube link.",
-          }),
-        ]),
-      ),
-  })
-  .strict()
-  .refine((value) => (value.latitude === null) === (value.longitude === null), {
-    message: "Add both latitude and longitude, or leave both empty.",
-    path: ["longitude"],
-  });
-// This is the deliberate guest-safe projection, also used by the organizer UI.
-// No membership IDs, account email, family ownership or financial data is public.
-function details(wedding: WeddingDocument) {
-  return {
-    publicId: wedding.publicId,
-    brideName: wedding.brideName,
-    groomName: wedding.groomName,
-    date: wedding.date,
-    startTime: wedding.startTime,
-    endTime: wedding.endTime,
-    venue: wedding.venue,
-    address: wedding.address,
-    city: wedding.city,
-    googlePlaceId: wedding.googlePlaceId,
-    latitude: wedding.latitude,
-    longitude: wedding.longitude,
-    contactRole: wedding.contactRole,
-    phone: wedding.phone,
-    welcome: wedding.welcome,
-    youtube: wedding.youtube,
-  };
-}
-// Format a consistent response without making hidden database calls.
-function workspaceData(
-  wedding: WeddingDocument | null,
-  family: FamilyDocument | null,
-  userId: string,
-) {
-  return {
-    family: family
-      ? { id: family.id, name: family.name, side: family.side }
-      : null,
-    wedding: wedding
-      ? {
-          ...details(wedding),
-          version: wedding.__v,
-          updatedAt: wedding.updatedAt.toISOString(),
-        }
-      : null,
-    role: wedding ? roleFor(wedding, userId) : null,
-  };
-}
+import { familyInput, weddingInput } from "./wedding.inputs.js";
+import { workspaceData } from "./wedding.data.js";
+import { registerPublicWeddingRoutes } from "./wedding.public.js";
 
 export function createWeddingRouter() {
   const router = Router();
-
-  //guest website
-  router.get("/public/weddings/:publicId", async (req, res) => {
-    const wedding = await Wedding.findOne({ publicId: req.params.publicId });
-    if (!wedding)
-      throw httpError(
-        404,
-        "WEDDING_NOT_FOUND",
-        "This wedding website could not be found.",
-      );
-    res.json({ data: details(wedding) });
-  });
-
-
-  router.get("/public/weddings/:publicId/functions", async (req, res) => {
-    const wedding = await Wedding.findOne({ publicId: req.params.publicId });
-    if (!wedding)
-      throw httpError(404, "WEDDING_NOT_FOUND", "Wedding website not found.");
-    const functions = (wedding.planning?.functions || [])
-      .filter((item) => item.guestVisible)
-      .map((item) => ({
-        id: item._id.toString(),
-        name: item.name,
-        startsAt: item.startsAt,
-        endsAt: item.endsAt,
-        venue: item.venue,
-        address: item.address,
-        city: item.city,
-      }))
-      .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-    res.json({ data: functions });
-  });
+  registerPublicWeddingRoutes(router);
 
   const privatePaths = ["/setup", "/dashboard", "/families", "/weddings"];
   router.use(privatePaths, createSessionMiddleware(), requireUser);

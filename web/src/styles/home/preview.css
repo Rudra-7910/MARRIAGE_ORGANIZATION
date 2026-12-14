@@ -1,0 +1,120 @@
+.landing-progress-list,
+.landing-preview-points {
+  padding: 0;
+  margin-top: var(--space-xs);
+  list-style: none;
+}
+.landing-progress-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+.landing-progress-list > li > .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--color-muted);
+}
+.landing-status {
+  margin-left: auto;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.landing-status-progress {
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+}
+.landing-status-done {
+  background: var(--color-sage);
+  color: var(--color-forest);
+}
+.landing-status-todo {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.landing-preview-attention {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+  color: var(--color-clay);
+  font-size: var(--text-xs);
+}
+.landing-preview-attention .icon {
+  width: 15px;
+  height: 15px;
+}
+.landing-preview-invitation {
+  margin-block: var(--space-lg) var(--space-sm);
+  color: var(--color-forest);
+  font-size: var(--text-lg);
+}
+.landing-preview-points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  font-size: var(--text-sm);
+}
+.landing-preview-points .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--color-forest);
+}
+.landing-preview-footnote {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+.landing-preview-budget {
+  margin-top: var(--space-lg);
+}
+.landing-preview-budget > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--space-xs);
+  font-size: var(--text-sm);
+}
+.landing-preview-budget dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-features {
+  padding-block: var(--space-lg) var(--section-gap-s);
+}
+.landing-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-12);
+}
+.landing-section-heading h2 {
+  max-width: 20ch;
+  font-size: var(--text-section);
+  line-height: 1.08;
+}
+.landing-section-heading > p {
+  max-width: 32ch;
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+.landing-feature-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+}
+.landing-feature-index > a {
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+}
+.landing-feature-index > a > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}

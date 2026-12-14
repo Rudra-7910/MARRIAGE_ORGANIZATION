@@ -1,0 +1,290 @@
+/* Workspace overview: identity and ceremony first; working information follows. */
+.celebration-overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-7);
+}
+.celebration-overview h1 {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+.celebration-overview-heading p {
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.celebration-private {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.celebration-private .icon {
+  width: 15px;
+  height: 15px;
+}
+.celebration-attention {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-block: var(--space-lg);
+  padding: var(--space-5) var(--space-lg);
+  background: var(--color-gold-soft);
+  border-radius: 12px;
+}
+.celebration-attention > .icon {
+  color: var(--color-gold);
+}
+.celebration-attention > div {
+  flex: 1;
+}
+.celebration-attention strong {
+  font-size: 14px;
+}
+.celebration-attention p {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: var(--space-2xs);
+}
+.celebration-organizer-hero {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: var(--space-7);
+  background: var(--color-white);
+  border: 1px solid var(--color-rule);
+  border-radius: 20px;
+  padding: var(--space-7);
+  margin-bottom: var(--space-8);
+}
+.celebration-organizer-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-5) var(--space-sm);
+  border-radius: 96px 96px 12px 12px;
+  background: var(--color-clay-soft);
+  color: var(--color-ink);
+  text-align: center;
+}
+.celebration-organizer-art > span {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.celebration-organizer-art > strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font: 400 44px/1.3 var(--font-display);
+  margin-block: var(--space-lg);
+}
+.celebration-organizer-art em {
+  font-size: 24px;
+  font-style: normal;
+}
+.celebration-organizer-identity h2 {
+  font: 400 clamp(32px, 3vw, 44px)/1.1 var(--font-display);
+  margin-bottom: var(--space-5);
+  overflow-wrap: anywhere;
+}
+.celebration-organizer-identity h2 em {
+  font-style: normal;
+}
+.celebration-organizer-date > time {
+  display: block;
+  color: var(--color-ink);
+  font: 700 26px/1.3 var(--font-body);
+  letter-spacing: -0.6px;
+}
+.celebration-organizer-date > p {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+  font-size: 15px;
+}
+.celebration-organizer-date p > span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.celebration-organizer-date .icon {
+  width: 16px;
+  height: 16px;
+}
+.celebration-organizer-place {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: start;
+  margin-top: var(--space-5);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.celebration-organizer-place .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: var(--space-2xs);
+}
+.celebration-organizer-place > span {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.celebration-organizer-place strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.celebration-organizer-hero > .wedding-countdown {
+  grid-column: 1/-1;
+}
+.celebration-organizer-hero > .celebration-actions {
+  grid-column: 1/-1;
+  padding-top: 0;
+}
+.celebration-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  margin-block: var(--space-8);
+}
+.celebration-overview-next,
+.celebration-detail-card,
+.celebration-invitation-summary {
+  background: var(--color-white);
+  border: 1px solid var(--color-rule);
+  border-radius: 16px;
+  padding: var(--space-lg);
+  min-width: 0;
+}
+.celebration-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.celebration-card-heading h2 {
+  font: 700 18px/1.4 var(--font-body);
+  letter-spacing: -0.4px;
+}
+.celebration-card-heading > span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.celebration-next-step {
+  display: flex;
+  align-items: start;
+  gap: var(--space-md);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-rule);
+}
+.celebration-next-step > span {
+  color: var(--color-clay);
+  padding-top: var(--space-2xs);
+}
+.celebration-next-step h3 {
+  font: 700 15px/1.5 var(--font-body);
+}
+.celebration-next-step p {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-block: var(--space-xs);
+}
+.celebration-next-step strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 13px;
+  color: var(--color-forest);
+}
+.celebration-next-step strong .icon {
+  width: 16px;
+  height: 16px;
+}
+.celebration-overview-details > div {
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+}
+.celebration-overview-details dt {
+  margin-bottom: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.celebration-overview-details dd {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+.celebration-overview-details dd > small,
+.celebration-overview-details dd > a:not(.ws-button) {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: 13px;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.celebration-invitation-summary {
+  margin-block: var(--space-8);
+  padding: var(--space-lg);
+}
+.celebration-invitation-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.celebration-invitation-metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-xs);
+  padding-right: var(--space-md);
+  border-right: 1px solid var(--color-rule);
+}
+.celebration-invitation-metrics > div:last-child {
+  border-right: 0;
+}
+.celebration-invitation-metrics span {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.celebration-invitation-metrics strong {
+  font-size: 32px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.celebration-invitation-metrics small {
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.celebration-empty {
+  padding: 36px var(--space-md);
+  text-align: center;
+}
+.celebration-empty > .icon {
+  margin: 0 auto var(--space-md);
+  color: var(--color-muted);
+}
+.celebration-empty h3 {
+  margin: 0 auto;
+  font: 400 28px/1.2 var(--font-display);
+}
+.celebration-empty p {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin: var(--space-md) auto var(--space-5);
+}
+.celebration-caption {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: var(--space-5);
+}
+

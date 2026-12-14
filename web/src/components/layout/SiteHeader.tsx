@@ -10,7 +10,7 @@ type SiteHeaderProps = {
 };
 
 const links = [
-  { href: "#features", label: "The workspace" },
+  { href: "#features", label: "Features" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#for-guests", label: "For your guests" },
 ];

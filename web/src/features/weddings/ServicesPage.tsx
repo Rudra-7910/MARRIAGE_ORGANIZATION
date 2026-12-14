@@ -4,97 +4,8 @@ import { Brand } from "../../components/ui/Brand";
 import { apiMessage } from "../../lib/api";
 import { getProviders, providerCategories } from "../../lib/providers";
 import { Icon } from "../../components/ui/Icon";
-import type { IconName } from "../../components/ui/Icon";
 import type { WeddingDetails } from "../../lib/weddings";
-
-const categories: {
-  id: string;
-  name: string;
-  query: string;
-  icon: IconName;
-  description: string;
-}[] = [
-  {
-    id: "catering",
-    name: "Catering",
-    query: "wedding caterers",
-    icon: "food",
-    description: "Wedding menus, meal counters and catering teams.",
-  },
-  {
-    id: "photography",
-    name: "Photography",
-    query: "wedding photographers",
-    icon: "camera",
-    description: "Wedding photography and videography.",
-  },
-  {
-    id: "decoration",
-    name: "Decoration",
-    query: "wedding decorators",
-    icon: "tent",
-    description: "Flowers, mandap decoration and stage setups.",
-  },
-  {
-    id: "lighting",
-    name: "Lighting",
-    query: "wedding lighting services",
-    icon: "tent",
-    description: "Lighting for the stage, venue and outdoor areas.",
-  },
-  {
-    id: "tent",
-    name: "Tent & Mandap",
-    query: "wedding tent house mandap",
-    icon: "tent",
-    description: "Tents, mandaps and seating arrangements.",
-  },
-  {
-    id: "music",
-    name: "Music & Rituals",
-    query: "wedding band shehnai services",
-    icon: "music",
-    description: "Wedding bands, shehnai and ceremony services.",
-  },
-];
-
-export function NearbyServices({ wedding }: { wedding: WeddingDetails }) {
-  return (
-    <section className="dash-nearby-section">
-      <div className="dash-section-heading">
-        <div>
-          <h2>Find wedding services</h2>
-          <p>Venue location: {wedding.city}. Browse providers by category.</p>
-        </div>
-        <Link className="dash-inline-link" to="/app/services">
-          Browse all services <Icon name="arrow" />
-        </Link>
-      </div>
-      <div className="dash-nearby-grid">
-        {categories.slice(0, 4).map((category, index) => (
-          <Link
-            key={category.id}
-            to={"/app/services?category=" + category.id}
-            className="dash-nearby-card"
-          >
-            <img
-              src={"/images/stitch/category-" + category.id + ".jpg"}
-              alt=""
-              loading={index === 0 ? "eager" : "lazy"}
-            />
-            <div>
-              <span>
-                <Icon name={category.icon} />
-                {category.name}
-              </span>
-              <Icon name="arrow" />
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { categories } from "./service-categories";
 
 export function ServicesPage({
   wedding,
@@ -441,3 +352,5 @@ export function ServicesPage({
     </div>
   );
 }
+
+export { NearbyServices } from "./NearbyServices";

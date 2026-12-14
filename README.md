@@ -37,7 +37,9 @@ Open **http://127.0.0.1:3000**. Express listens on port 3001; Vite proxies `/api
 
 ## Application flow
 
-**Account → family → wedding → dashboard.** A service provider can create a directory profile without registering a wedding.
+**Account credentials → email OTP verification → family → wedding → dashboard.**
+
+Signup and login require a six-digit email code before an authenticated session is created. Codes expire after five minutes, allow five attempts, and can be resent after 60 seconds. OTPs use the existing Resend configuration; optionally set `RESEND_AUTH_FROM` to a separate sender on your verified domain. A service provider can create a directory profile without registering a wedding.
 
 - Authenticated account pages check the server session on entry. Signed-in visitors to login/signup return to their workspace. An expired session sends a private-page visitor to login, then back to the requested page. Team-invitation continuation takes priority.
 - Wedding details come from one MongoDB record. Organizers edit the date, ceremony time, venue, contact, welcome and YouTube link using the same form used at setup. Other focused pages refresh within 30 seconds; the guest URL stays the same.
@@ -82,13 +84,14 @@ web/src/
   pages/               Homepage, login, signup and recovery
   features/
     auth/              Session guard and shared account-page content
-    weddings/          Setup, dashboard, planning, budget, guests and settings
+    home/              Landing page sections and interactive samples
+    weddings/          Workspace pages, forms and guest website sections
     media/             Guest upload and public gallery
     providers/         Provider profiles and reviews
     integrations/      Place search, language switch and live updates
   components/          Shared layout, brand, icons and dialogs
   lib/                 Axios requests, types and shared formatters
-  styles/              Theme tokens and page styles
+  styles/              Theme tokens and ordered feature stylesheets
 server/src/
   app.ts               API registration and production frontend serving
   main.ts              Startup and shutdown
@@ -99,7 +102,16 @@ server/src/
   scripts/             Production configuration and media cleanup commands
 ```
 
-To follow a request, start with a page’s TanStack Query query/mutation, then its Axios call in `web/src/lib`, then the matching Express route. Small handlers use Mongoose directly. Shared forms, permission rules, serialization and send/concurrency safeguards stay shared where consistency matters.
+To follow a request, start with the React page, find its Axios call in `web/src/lib`, then open the feature’s `*.routes.ts` file. The larger routers register related endpoints from named files in the same folder. `*.inputs.ts` contains request validation, `*.data.ts` shapes the response, and files such as `finance.payments.ts` or `planning.work.ts` contain the rules for that operation. Small handlers use Mongoose directly.
+
+| To understand | Start here |
+| --- | --- |
+| Signup, login and OTP | `auth/auth.routes.ts`, then `auth/auth.otp.ts` |
+| Expense edits and payment retries | `finance/finance.change.ts`, then `finance/finance.expenses.ts` or `finance/finance.payments.ts` |
+| Versioned planning changes | `planning/planning.change.ts`, then the functions, departments or work file |
+| Invitation preview and send | `invitations/invitation.preview.ts` and `invitations/invitation.send.ts` |
+| Guest uploads and review | `media/media.uploads.ts`, `media/media.complete-upload.ts` and `media/media.staff-photos.ts` |
+| Landing page | `web/src/pages/HomePage.tsx`, then `web/src/features/home/` |
 
 Keep new code in the same style: ordinary `async/await`, explicit conditions and direct Mongoose calls in routes. Use Zod, React Hook Form and the existing SDKs for standard work. Extract a helper when it contains a shared rule or a substantial operation; avoid wrappers that only rename a single library call. Keep validation, guest-safe response fields, authorization, transactions and version checks in place when simplifying.
 

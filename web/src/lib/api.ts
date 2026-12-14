@@ -1,6 +1,13 @@
 import axios from "axios";
 import { z } from "zod";
 
+export type AuthChallenge = {
+  requiresOtp: true;
+  email: string;
+  expiresIn: number;
+  resendAfter: number;
+};
+
 export type AuthUser = { id: string; name: string; email: string };
 
 // Only return to a private page inside this app, never a supplied external URL.
@@ -52,9 +59,13 @@ export async function getCsrfHeaders() {
 
 export async function login(values: { email: string; password: string }) {
   try {
-    const response = await api.post<{ data: AuthUser }>("/auth/login", values, {
-      headers: await getCsrfHeaders(),
-    });
+    const response = await api.post<{ data: AuthChallenge }>(
+      "/auth/login",
+      values,
+      {
+        headers: await getCsrfHeaders(),
+      },
+    );
     return response.data.data;
   } catch (error) {
     throw new Error(apiMessage(error));
@@ -66,7 +77,7 @@ export async function signup(values: {
   password: string;
 }) {
   try {
-    const response = await api.post<{ data: AuthUser }>(
+    const response = await api.post<{ data: AuthChallenge }>(
       "/auth/signup",
       values,
       {
@@ -84,4 +95,21 @@ export async function logout(): Promise<void> {
   } catch (error) {
     throw new Error(apiMessage(error));
   }
+}
+
+export async function verifyOtp(code: string) {
+  const response = await api.post<{ data: AuthUser }>(
+    "/auth/otp/verify",
+    { code },
+    { headers: await getCsrfHeaders() },
+  );
+  return response.data.data;
+}
+export async function resendOtp() {
+  const response = await api.post<{ data: AuthChallenge }>(
+    "/auth/otp/resend",
+    {},
+    { headers: await getCsrfHeaders() },
+  );
+  return response.data.data;
 }

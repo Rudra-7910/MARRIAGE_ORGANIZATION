@@ -1,0 +1,119 @@
+.wedding-form .ws-panel {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  margin-bottom: var(--space-lg);
+}
+.wedding-form .ws-panel-heading {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-md) var(--space-lg) var(--space-lg);
+  border: 0;
+}
+.wedding-form .ws-panel-heading h2 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wedding-form label {
+  margin-top: 0;
+}
+.wedding-form .ws-settings-fields {
+  gap: var(--space-lg);
+}
+.wedding-form .ws-settings-fields.ws-field-grid {
+  display: grid;
+}
+.wedding-form .ws-field-grid {
+  align-items: start;
+}
+.wedding-form label small {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+.setup-section-number {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.wedding-form .ws-form-actions {
+  justify-content: space-between;
+  align-items: center;
+}
+.wedding-form .ws-form-actions .ws-help {
+  max-width: 380px;
+}
+.wedding-form .ws-form-error {
+  margin-bottom: var(--space-5);
+}
+.wedding-details {
+  padding: var(--space-xs) var(--space-lg);
+}
+.wedding-details > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.wedding-details > div:last-child {
+  border: 0;
+}
+.wedding-details dt {
+  color: var(--color-muted);
+}
+.wedding-details dd {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.guest-link-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-block: var(--space-lg);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+.guest-link-label input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-control);
+  padding: var(--space-sm);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-size: 14px;
+}
+.guest-link-label input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -3px;
+}
+.team-page > .dash-card {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+}
+.team-page .dash-card-heading {
+  margin-bottom: var(--space-md);
+  padding: 0 0 var(--space-md);
+}
+.team-page .dash-badge {
+  font-size: 12px;
+}
+.team-note {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.85;
+  margin-block: var(--space-md);
+}
+.team-member {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}

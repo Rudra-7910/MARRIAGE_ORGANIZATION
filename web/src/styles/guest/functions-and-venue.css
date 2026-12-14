@@ -1,0 +1,116 @@
+.celebration-guest .plan-public-functions {
+  padding-block: var(--space-2xl);
+  margin: 0 auto;
+}
+.plan-public-functions > h2 {
+  font-size: var(--text-section);
+  margin-bottom: var(--space-xl);
+}
+.guest-function-timeline {
+  border-top: 1px solid var(--color-rule);
+}
+.guest-function-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gap-columns);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+.guest-function-timing time {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-forest);
+}
+.guest-function-timing p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-xs);
+}
+.guest-function-details h3 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-sm);
+}
+.guest-function-details > p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+}
+.guest-function-details > p + p {
+  margin-top: var(--space-2xs);
+}
+.celebration-guest-venue {
+  padding-block: var(--space-2xl);
+}
+.celebration-guest .celebration-section-heading {
+  text-align: left;
+  margin-bottom: var(--space-xl);
+}
+.celebration-guest .celebration-section-heading h2 {
+  font-size: var(--text-section);
+}
+.celebration-guest .celebration-section-heading p {
+  color: var(--color-muted);
+  margin-top: var(--space-md);
+}
+.celebration-venue-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-rule);
+}
+.celebration-venue-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+}
+.celebration-venue-address h3 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-lg);
+}
+.celebration-venue-address > p {
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+}
+.celebration-venue-address .celebration-coordinates {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: var(--space-sm);
+}
+.celebration-venue-info .button {
+  margin-top: var(--space-md);
+}
+.celebration-venue-info .button-primary {
+  margin-top: 0;
+}
+.celebration-venue-info > small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-lg);
+}
+.celebration-stream {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+.celebration-stream h2 {
+  font-size: var(--text-section);
+  max-width: 15ch;
+}
+.celebration-stream p {
+  max-width: 45ch;
+  color: var(--color-ink-2);
+  margin-block: var(--space-lg);
+}

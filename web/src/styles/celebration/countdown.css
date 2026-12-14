@@ -1,0 +1,80 @@
+/* Shared organizer and guest countdown. */
+.wedding-countdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-lg) 0;
+  border-block: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  min-width: 0;
+}
+.wedding-countdown-copy {
+  min-width: 0;
+}
+.wedding-countdown-eyebrow {
+  display: block;
+  font: 400 12px/1.5 var(--font-body);
+  color: var(--color-muted);
+  margin-bottom: var(--space-xs);
+}
+.wedding-countdown-heading {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.wedding-countdown-copy > p:not(.wedding-countdown-heading) {
+  color: var(--color-muted);
+  font-size: 12px;
+  margin-top: var(--space-2xs);
+}
+.wedding-countdown-copy > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  font-size: 12px;
+  color: var(--color-forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wedding-countdown-copy > a .icon {
+  width: 14px;
+  height: 14px;
+}
+.wedding-countdown-remaining {
+  min-width: 0;
+}
+.wedding-countdown-digits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.wedding-countdown-unit {
+  text-align: center;
+  min-width: 0;
+}
+.wedding-countdown-unit strong {
+  display: block;
+  min-width: 56px;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+.wedding-countdown-unit > span {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.wedding-countdown-value {
+  display: block;
+}
+.wedding-countdown-blessing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 16px;
+}

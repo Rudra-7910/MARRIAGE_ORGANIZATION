@@ -15,6 +15,9 @@ import {
 } from "../../lib/media";
 import type { Photo, PhotoState, UploadGrant } from "../../lib/media";
 import { PlanningDialog } from "./PlanningDialog";
+import { PhotoUploadLinks } from "./PhotoUploadLinks";
+import { SharePhotoLink } from "./SharePhotoLink";
+import { PhotoCard } from "./PhotoCard";
 
 export function PhotosPage({
   userId,
@@ -209,107 +212,25 @@ export function PhotosPage({
       {query.data && query.data.photos.length > 0 && (
         <div className="media-photo-grid">
           {query.data.photos.map((photo, index) => (
-            <article className="media-photo" key={photo.id}>
-              {photo.url && !failedImages.includes(photo.id + photo.url) ? (
-                <button
-                  type="button"
-                  className="media-photo-preview"
-                  aria-label={"View photo " + photo.name}
-                  onClick={() => setSelectedPhoto(photo)}
-                >
-                  <img
-                    src={photo.url}
-                    width={photo.width || 1200}
-                    height={photo.height || 900}
-                    alt={photo.name}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    fetchPriority={index === 0 ? "high" : "auto"}
-                    onError={() =>
-                      setFailedImages((current) => [
-                        ...current,
-                        photo.id + photo.url,
-                      ])
-                    }
-                  />
-                </button>
-              ) : (
-                <div className="media-photo-unavailable">
-                  <Icon name="camera" />
-                  <p>
-                    {photo.state === "uploading"
-                      ? "Upload in progress"
-                      : photo.state === "verifying"
-                        ? "Checking photo"
-                        : "Preview unavailable"}
-                  </p>
-                  {photo.url && (
-                    <button
-                      type="button"
-                      className="ws-text-link"
-                      onClick={() => {
-                        setFailedImages((current) =>
-                          current.filter((key) => key !== photo.id + photo.url),
-                        );
-                        void query.refetch();
-                      }}
-                    >
-                      Reload preview
-                    </button>
-                  )}
-                </div>
-              )}
-              <div className="media-photo-caption">
-                <strong title={photo.name}>{photo.name}</strong>
-                <span>
-                  {photo.state === "pending"
-                    ? "Awaiting approval"
-                    : photo.state === "approved"
-                      ? "Visible to guests"
-                      : photo.state === "rejected"
-                        ? "Hidden from guests"
-                        : "Not public"}
-                </span>
-              </div>
-              {canModerate && photo.state === "pending" && (
-                <div className="media-photo-actions">
-                  <button
-                    type="button"
-                    className="ws-button ws-primary"
-                    disabled={moderation.isPending}
-                    onClick={() =>
-                      moderation.mutate({ photo, action: "approve" })
-                    }
-                  >
-                    <Icon name="check" />
-                    Approve
-                  </button>
-                  <button
-                    type="button"
-                    className="ws-button"
-                    disabled={moderation.isPending}
-                    onClick={() =>
-                      moderation.mutate({ photo, action: "reject" })
-                    }
-                  >
-                    Reject
-                  </button>
-                </div>
-              )}
-              {canModerate && photo.state === "approved" && (
-                <div className="media-photo-actions">
-                  <button
-                    type="button"
-                    className="ws-button"
-                    disabled={moderation.isPending}
-                    onClick={() =>
-                      moderation.mutate({ photo, action: "unpublish" })
-                    }
-                  >
-                    Unpublish photo
-                  </button>
-                </div>
-              )}
-            </article>
+            <PhotoCard
+              key={photo.id}
+              photo={photo}
+              first={index === 0}
+              imageFailed={failedImages.includes(photo.id + photo.url)}
+              canModerate={canModerate}
+              saving={moderation.isPending}
+              onOpen={() => setSelectedPhoto(photo)}
+              onImageError={() =>
+                setFailedImages((current) => [...current, photo.id + photo.url])
+              }
+              onReload={() => {
+                setFailedImages((current) =>
+                  current.filter((key) => key !== photo.id + photo.url),
+                );
+                void query.refetch();
+              }}
+              onModerate={(action) => moderation.mutate({ photo, action })}
+            />
           ))}
         </div>
       )}
@@ -339,81 +260,16 @@ export function PhotosPage({
         </nav>
       )}
       {canModerate && (
-        <section className="media-sharing">
-          <div className="media-section-heading">
-            <div>
-              <h2>Guest upload links</h2>
-              <p>
-                Share a QR code or link. Guests can contribute without creating
-                an account.
-              </p>
-            </div>
-          </div>
-          {revokeLink.isError && (
-            <p className="ws-error" role="alert">
-              {apiMessage(revokeLink.error)}
-            </p>
-          )}
-          {!query.data?.grants.length ? (
-            <p className="media-muted">
-              Create an upload link when you’re ready to collect photos.
-            </p>
-          ) : (
-            <div className="media-grant-list">
-              {query.data.grants.map((grant) => {
-                const expired =
-                  new Date(grant.expiresAt).getTime() <= Date.now();
-                return (
-                  <article className="media-grant" key={grant.id}>
-                    <div>
-                      <h3>
-                        {grant.revoked
-                          ? "Revoked upload link"
-                          : expired
-                            ? "Expired upload link"
-                            : "Guest photo upload"}
-                      </h3>
-                      <p>
-                        {grant.used} of {grant.limit} photo slots used. Expires{" "}
-                        {new Date(grant.expiresAt).toLocaleString("en-IN", {
-                          dateStyle: "medium",
-                          timeStyle: "short",
-                          timeZone: "Asia/Kolkata",
-                        })}{" "}
-                        IST.
-                      </p>
-                    </div>
-                    <div className="media-grant-actions">
-                      {!grant.revoked && !expired && (
-                        <button
-                          type="button"
-                          className="ws-button"
-                          onClick={() => {
-                            setCopyStatus("");
-                            setSelectedGrant(grant);
-                          }}
-                        >
-                          <Icon name="link" />
-                          Share link & QR
-                        </button>
-                      )}
-                      {!grant.revoked && (
-                        <button
-                          type="button"
-                          className="ws-button"
-                          disabled={revokeLink.isPending}
-                          onClick={() => revokeLink.mutate(grant.id)}
-                        >
-                          Revoke link
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </section>
+        <PhotoUploadLinks
+          grants={query.data?.grants || []}
+          revokeError={revokeLink.isError ? apiMessage(revokeLink.error) : ""}
+          revoking={revokeLink.isPending}
+          onShare={(grant) => {
+            setCopyStatus("");
+            setSelectedGrant(grant);
+          }}
+          onRevoke={(id) => revokeLink.mutate(id)}
+        />
       )}
       {linkEditor && canModerate && (
         <PlanningDialog
@@ -488,85 +344,16 @@ export function PhotosPage({
         </PlanningDialog>
       )}
       {selectedGrant && canModerate && (
-        <PlanningDialog
-          title="Share photo upload link"
+        <SharePhotoLink
+          selectedGrant={selectedGrant}
+          qrDataUrl={qrDataUrl}
+          loading={grantDetails.isPending}
+          error={grantDetails.isError ? apiMessage(grantDetails.error) : ""}
+          copyStatus={copyStatus}
           onClose={() => setSelectedGrant(null)}
-        >
-          <div className="media-share-dialog">
-            {grantDetails.isPending && !qrDataUrl && (
-              <p role="status">Generating QR code…</p>
-            )}
-            {grantDetails.isError && !qrDataUrl && (
-              <p role="alert">
-                {apiMessage(grantDetails.error)}{" "}
-                <button
-                  className="ws-button"
-                  onClick={() => grantDetails.refetch()}
-                >
-                  Try again
-                </button>
-              </p>
-            )}
-            {qrDataUrl && (
-              <img
-                className="media-qr"
-                src={qrDataUrl}
-                width="240"
-                height="240"
-                alt="QR code for guest photo uploads"
-              />
-            )}
-            <p>
-              Scan the QR code or open the link to upload photos. No account is
-              needed.
-            </p>
-            <label>
-              Guest upload link
-              <input
-                readOnly
-                value={selectedGrant.url}
-                onFocus={(event) => event.target.select()}
-              />
-            </label>
-            <div className="media-grant-actions">
-              <button
-                type="button"
-                className="ws-button ws-primary"
-                onClick={() => copyLink(selectedGrant.url)}
-              >
-                <Icon name="link" />
-                Copy upload link
-              </button>
-              <a
-                href={selectedGrant.url}
-                className="ws-button"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open upload page
-              </a>
-              {qrDataUrl && (
-                <a
-                  className="ws-button"
-                  href={qrDataUrl}
-                  download="wedding-photo-qr.png"
-                >
-                  Download QR code
-                </a>
-              )}
-            </div>
-            <p role="status">{copyStatus}</p>
-            <p className="media-muted">
-              Up to {selectedGrant.limit} photos. Expires{" "}
-              {new Date(selectedGrant.expiresAt).toLocaleString("en-IN", {
-                dateStyle: "medium",
-                timeStyle: "short",
-                timeZone: "Asia/Kolkata",
-              })}{" "}
-              IST.
-            </p>
-          </div>
-        </PlanningDialog>
+          onRetry={() => grantDetails.refetch()}
+          onCopy={copyLink}
+        />
       )}
       {selectedPhoto && (organizer || selectedPhoto.state === "approved") && (
         <PlanningDialog

@@ -1,3 +1,4 @@
+import { testFetch as fetch, testEmailSender } from "../../test/otp-fixtures.test.js";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { test } from "node:test";
@@ -16,7 +17,9 @@ test(
     process.env.TRUST_PROXY_CIDRS = "";
     const { connectDatabase, disconnectDatabase } =
       await import("../../config/database.js");
-    const { createApp } = await import("../../app.js");
+    const { createApp: createBaseApp } = await import("../../app.js");
+    const createApp: typeof createBaseApp = (options = {}) =>
+      createBaseApp({ ...options, sendEmail: testEmailSender(options.sendEmail) });
     const { Wedding, Family } = await import("./wedding.models.js");
     let server: ReturnType<typeof createServer> | undefined;
     t.after(async () => {

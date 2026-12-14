@@ -261,10 +261,12 @@ test("homepage interactions are clearly illustrative and lead to real signup rat
     h(QueryClientProvider, { client }, h(MemoryRouter, null, h(HomePage))),
   );
   client.clear();
-  assert.ok(html.includes("Your wedding,"));
+  assert.ok(html.includes("Sample preview"));
   assert.ok(html.includes('role="tablist"'));
-  assert.equal((html.match(/role="tab" /g) || []).length, 3);
-  assert.equal((html.match(/<details/g) || []).length, 3);
+  assert.ok(html.includes('role="tabpanel"'));
+  assert.ok(html.includes('href="#budget"'));
+  assert.ok(html.includes('id="budget"'));
+  assert.ok(html.includes('href="/services"'));
   assert.ok(html.includes("This preview does not send email."));
   assert.ok(html.includes('href="/signup"'));
   assert.ok(!html.includes("/demo/"));

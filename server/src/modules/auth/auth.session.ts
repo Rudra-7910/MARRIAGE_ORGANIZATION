@@ -10,6 +10,12 @@ import { User } from "./user.model.js";
 
 declare module "express-session" {
   interface SessionData {
+    pendingAuth?: {
+      userId: string;
+      challenge: string;
+      version: number;
+      startedAt: number;
+    };
     userId?: string;
     csrfToken?: string;
     sessionVersion?: number;

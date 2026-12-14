@@ -1,0 +1,238 @@
+.celebration-guest-date {
+  border-top: 1px solid var(--color-rule);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+}
+.celebration-guest-date > time {
+  display: block;
+  font: 400 clamp(1.8rem, 2.8vw, 2.65rem)/1.15 var(--font-display);
+  color: var(--color-forest);
+}
+.celebration-guest-date > p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.celebration-guest-date > p time {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.celebration-guest-date > span {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-2xs);
+}
+.celebration-guest-place {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.celebration-guest-place > .icon {
+  margin-top: var(--space-2xs);
+}
+.celebration-guest-place strong {
+  display: block;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.celebration-guest-intro .celebration-actions {
+  margin-top: var(--space-md);
+}
+.guest-hero-visual {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.guest-hero-visual > img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.celebration-guest .guest-hero-visual .wedding-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  border: 0;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-sage);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+.celebration-guest .wedding-countdown-copy {
+  text-align: left;
+}
+.celebration-guest .wedding-countdown-copy .wedding-countdown-heading {
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+}
+.celebration-guest .wedding-countdown-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-muted);
+}
+.celebration-guest .wedding-countdown-copy > p:not(.wedding-countdown-heading) {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+.celebration-guest .wedding-countdown-copy > a {
+  color: var(--color-forest);
+  font-size: var(--text-sm);
+}
+.celebration-guest .wedding-countdown-digits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.celebration-guest .wedding-countdown-unit {
+  border: 0;
+  border-left: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: var(--color-clear);
+  color: var(--color-ink);
+  padding: 0 var(--space-sm);
+  text-align: center;
+}
+.celebration-guest .wedding-countdown-unit:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.celebration-guest .wedding-countdown-unit:last-child {
+  padding-right: 0;
+}
+.celebration-guest .wedding-countdown-unit strong {
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.celebration-guest .wedding-countdown-unit > span {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: var(--space-xs);
+}
+.celebration-guest .wedding-countdown-blessing {
+  background: var(--color-clear);
+  color: var(--color-ink);
+  border: 0;
+  padding: 0;
+}
+.celebration-welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+}
+.guest-welcome-heading h2 {
+  font-size: var(--text-section);
+  line-height: 1.4;
+}
+.guest-welcome-heading p {
+  margin-top: var(--space-md);
+  color: var(--color-clay);
+}
+.guest-welcome-letter > p {
+  color: var(--color-ink-2);
+  line-height: 2;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.celebration-signature {
+  display: block;
+  font: 400 var(--text-xl)/1.4 var(--font-display);
+  margin-top: var(--space-lg);
+  color: var(--color-forest);
+}
+.celebration-ceremony-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+.celebration-ceremony-card h2 {
+  font-size: var(--text-section);
+}
+.celebration-ceremony-card > div > p {
+  max-width: 55ch;
+  line-height: 1.9;
+  color: var(--color-ink-2);
+}
+.celebration-ceremony-card .guest-ceremony-blessing {
+  margin-block: var(--space-lg) var(--space-sm);
+  color: var(--color-clay);
+}
+.celebration-ceremony-meta {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.celebration-ceremony-meta > div {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.celebration-ceremony-meta .icon {
+  margin-top: var(--space-xs);
+  color: var(--color-clay);
+}
+.celebration-ceremony-meta strong {
+  display: block;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2xs);
+}
+.celebration-ceremony-location {
+  align-self: center;
+  border-left: 1px solid var(--color-rule);
+  padding-left: var(--space-xl);
+}
+.celebration-ceremony-location > .icon {
+  color: var(--color-clay);
+  margin-bottom: var(--space-lg);
+}
+.celebration-ceremony-location > span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.celebration-ceremony-location h3 {
+  font-size: var(--text-3xl);
+  margin-block: var(--space-md);
+}
+.celebration-ceremony-location p {
+  overflow-wrap: anywhere;
+}
+.celebration-ceremony-location .ws-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+  color: var(--color-forest);
+  font-size: var(--text-sm);
+  min-height: 44px;
+}

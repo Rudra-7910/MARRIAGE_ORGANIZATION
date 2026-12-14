@@ -1,5 +1,4 @@
 import { api, apiMessage } from "../../lib/api";
-import { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Icon } from "../../components/ui/Icon";
@@ -9,16 +8,19 @@ import {
   weddingBlessing,
   weddingDate,
   weddingTime,
-  youtubePlayer,
 } from "../../lib/weddings";
 import { WeddingCountdown } from "./WeddingCountdown";
-import { getPublicFunctions, planningTime } from "../../lib/planning";
+import { getPublicFunctions } from "../../lib/planning";
 import type { PublicWeddingFunction } from "../../lib/planning";
 import { getPublicAnnouncements } from "../../lib/site";
 import type { Announcement } from "../../lib/site";
 import { LanguageToggle } from "../integrations/LanguageToggle";
 import { useTranslation } from "react-i18next";
 import { PublicGallery } from "../media/PublicGallery";
+import { GuestVenue } from "./GuestVenue";
+import { GuestLivestream } from "./GuestLivestream";
+import { GuestFunctions } from "./GuestFunctions";
+import { GuestAnnouncements } from "./GuestAnnouncements";
 
 export function GuestWeddingPage() {
   const { publicId = "" } = useParams();
@@ -26,9 +28,6 @@ export function GuestWeddingPage() {
   const { t } = useTranslation();
   // Keep the bearer link in the fragment, out of server logs and referrers.
   const invite = new URLSearchParams(location.hash.slice(1)).get("invite");
-  const [copiedAddress, setCopiedAddress] = useState("");
-  const [copyFailed, setCopyFailed] = useState(false);
-  const [playingVideo, setPlayingVideo] = useState("");
   const query = useQuery({
     queryKey: ["guest-wedding", publicId],
     queryFn: ({ signal }) => getGuestWedding(publicId, signal),
@@ -105,22 +104,10 @@ export function GuestWeddingPage() {
         </button>
       </main>
     );
-
-  const address = wedding.venue + ", " + wedding.address + ", " + wedding.city;
   const mapLink = directions(wedding);
   const phoneLink = "tel:" + wedding.phone.replace(/[^+\d]/g, "");
-  const player = youtubePlayer(wedding.youtube);
   const monogram =
     wedding.brideName.slice(0, 1) + " & " + wedding.groomName.slice(0, 1);
-  async function copyAddress() {
-    setCopyFailed(false);
-    try {
-      await navigator.clipboard.writeText(address);
-      setCopiedAddress(address);
-    } catch {
-      setCopyFailed(true);
-    }
-  }
   return (
     <div
       className="celebration-guest"
@@ -323,46 +310,8 @@ export function GuestWeddingPage() {
             </div>
           </div>
         </section>
-        {Boolean(functions?.length) && !functionsError && (
-          <section
-            className="plan-public-functions celebration-container"
-            id="guest-functions"
-          >
-            <h2>Wedding functions</h2>
-            <div className="guest-function-timeline">
-              {functions!.map((item) => (
-                <article key={item.id} className="guest-function-row">
-                  <div className="guest-function-timing">
-                    <time dateTime={item.startsAt + ":00+05:30"}>
-                      {planningTime(item.startsAt)}
-                    </time>
-                    <p>Until {planningTime(item.endsAt)}</p>
-                  </div>
-                  <div className="guest-function-details">
-                    <h3>{item.name}</h3>
-                    <p>
-                      <Icon name="pin" />
-                      {item.venue}
-                    </p>
-                    <p>
-                      {item.address}, {item.city}
-                    </p>
-                  </div>
-                  <a
-                    className="ws-button"
-                    target="_blank"
-                    rel="noreferrer"
-                    href={
-                      "https://www.google.com/maps/dir/?api=1&destination=" +
-                      encodeURIComponent(item.address + ", " + item.city)
-                    }
-                  >
-                    Get directions <Icon name="arrow" />
-                  </a>
-                </article>
-              ))}
-            </div>
-          </section>
+        {functions && functions.length > 0 && !functionsError && (
+          <GuestFunctions functions={functions} />
         )}
         {functionsError && (
           <div className="celebration-sync-notice" role="status">
@@ -378,123 +327,10 @@ export function GuestWeddingPage() {
             </button>
           </div>
         )}
-        <section
-          className="celebration-guest-venue celebration-container"
-          id="venue"
-        >
-          <div className="celebration-section-heading">
-            <h2>Venue & directions</h2>
-          </div>
-          <div className="celebration-venue-layout">
-            <div className="celebration-venue-address">
-              <h3>{wedding.venue}</h3>
-              <p>
-                {wedding.address}, {wedding.city}
-              </p>
-              {wedding.latitude !== null && wedding.longitude !== null && (
-                <p className="celebration-coordinates">
-                  {wedding.latitude}, {wedding.longitude}
-                </p>
-              )}
-            </div>
-            <div className="celebration-venue-info">
-              <a
-                className="button button-primary"
-                href={mapLink}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="pin" />
-                Open in Google Maps
-              </a>
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={copyAddress}
-              >
-                <Icon name={copiedAddress === address ? "check" : "link"} />
-                {copiedAddress === address ? "Address copied" : "Copy address"}
-              </button>
-              {copyFailed && (
-                <p role="status">Please select and copy the address above.</p>
-              )}
-              <small>Google Maps will help you plan your route.</small>
-            </div>
-          </div>
-        </section>
-        {wedding.youtube && (
-          <section
-            id="ceremony-stream"
-            className="celebration-stream celebration-container"
-          >
-            <div>
-              <h2>Join us on YouTube</h2>
-              <p>Watch the ceremony using the link shared by the family.</p>
-              <a
-                className="button"
-                href={wedding.youtube}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Watch on YouTube <Icon name="arrow" />
-              </a>
-            </div>
-            {player && (
-              <div className="celebration-stream-player">
-                {playingVideo === player ? (
-                  <iframe
-                    className="ws-video"
-                    title="Wedding ceremony on YouTube"
-                    src={player}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow="encrypted-media; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPlayingVideo(player)}
-                    aria-label="Load wedding ceremony YouTube player"
-                  >
-                    <span className="celebration-play-icon" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="24"
-                        height="24"
-                        fill="currentColor"
-                      >
-                        <path d="m9 5 11 7-11 7Z" />
-                      </svg>
-                    </span>
-                    <span>Watch the wedding ceremony</span>
-                    <small>Play the ceremony on YouTube</small>
-                  </button>
-                )}
-              </div>
-            )}
-          </section>
-        )}
-        {Boolean(updates?.length) && (
-          <section
-            className="celebration-container guest-public-updates"
-            aria-labelledby="guest-update-heading"
-          >
-            <h2 id="guest-update-heading">{t("Guest updates")}</h2>
-            {updates!.map((item) => (
-              <article key={item.id}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <small>
-                  Updated{" "}
-                  {new Date(item.updatedAt).toLocaleString("en-IN", {
-                    timeZone: "Asia/Kolkata",
-                  })}{" "}
-                  IST
-                </small>
-              </article>
-            ))}
-          </section>
+        <GuestVenue wedding={wedding} />
+        <GuestLivestream wedding={wedding} />
+        {updates && updates.length > 0 && (
+          <GuestAnnouncements updates={updates} title={t("Guest updates")} />
         )}
         {publicUpdates.isError && invite === null && (
           <p className="celebration-sync-notice" role="status">

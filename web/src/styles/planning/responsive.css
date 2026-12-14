@@ -1,0 +1,211 @@
+@media (max-width: 1200px) {
+  .plan-register-heading,
+  .plan-department-card {
+    grid-template-columns: minmax(150px, 1.25fr) minmax(130px, 1fr) minmax(
+        145px,
+        1fr
+      );
+    gap: var(--space-md);
+  }
+  .plan-register-heading > span:last-child {
+    display: none;
+  }
+  .plan-department-card > .ws-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .plan-settings {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  .plan-ceremony-card {
+    flex-wrap: wrap;
+    padding: var(--space-lg);
+  }
+  .plan-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-left: 132px;
+  }
+}
+@media (max-width: 800px) {
+  .plan-function-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+  .plan-function-date {
+    padding-right: var(--space-md);
+  }
+  .plan-inline-actions {
+    grid-column: 2;
+  }
+  .plan-metric {
+    padding-inline: var(--space-md);
+  }
+  .plan-metric small {
+    display: none;
+  }
+  .plan-register-heading {
+    display: none;
+  }
+  .plan-department-card {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.75fr);
+    align-items: start;
+    gap: var(--space-lg);
+  }
+  .plan-department-card .plan-card-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1 / -1;
+  }
+  .plan-department-card > .ws-button {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 550px) {
+  .planning-page .dash-page-heading {
+    margin-bottom: var(--space-lg);
+  }
+  .plan-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) 0;
+  }
+  .plan-metric:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .plan-metric:nth-child(2n) {
+    padding-right: 0;
+  }
+  .plan-metric strong {
+    font-size: var(--text-2xl);
+  }
+
+  .plan-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-ceremony-card {
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+  }
+  .plan-date-tile {
+    flex-basis: 62px;
+    padding: 0 var(--space-md) 0 0;
+  }
+  .plan-date-tile span {
+    font-size: var(--text-sm);
+  }
+  .plan-ceremony-info h2 {
+    font-size: var(--text-xl);
+  }
+  .plan-ceremony-info > strong,
+  .plan-ceremony-info p {
+    font-size: var(--text-sm);
+  }
+  .plan-ceremony-labels .plan-visibility {
+    padding: 0;
+  }
+  .plan-card-actions {
+    padding-left: 0;
+    gap: var(--space-md);
+  }
+  .plan-section-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-top: var(--space-lg);
+  }
+  .plan-function-card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+  }
+  .plan-function-date {
+    padding-right: var(--space-xs);
+    font-size: var(--text-xs);
+  }
+  .plan-function-date strong {
+    font-size: var(--text-2xl);
+  }
+  .plan-function-card h2 {
+    font-size: var(--text-xl);
+  }
+  .plan-function-time {
+    font-size: var(--text-sm);
+  }
+  .plan-toolbar > .ws-text-link {
+    min-height: 44px;
+  }
+  .plan-department-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+  }
+  .plan-department-card .plan-card-facts,
+  .plan-department-card > .ws-button {
+    grid-column: auto;
+  }
+  .plan-department-progress {
+    max-width: none;
+  }
+  .plan-department-card .plan-checklist-count {
+    margin-top: var(--space-sm);
+  }
+  .plan-department-card > .plan-attention-reasons {
+    padding-inline: var(--space-md);
+    margin-inline: calc(-1 * var(--space-md));
+  }
+  .plan-settings form {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .plan-dialog-heading,
+  .plan-detail,
+  .plan-form {
+    padding: var(--space-lg) var(--space-md);
+  }
+  .plan-dialog-heading h2 {
+    font-size: var(--text-xl);
+  }
+  .plan-dialog-wide {
+    width: 100%;
+    border-radius: 0;
+  }
+  .plan-attention-reasons {
+    flex-wrap: wrap;
+  }
+  .plan-overview-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .plan-checklist li {
+    flex-wrap: wrap;
+  }
+  .plan-checklist li > span {
+    flex-basis: calc(100% - 60px);
+  }
+  .plan-checklist select {
+    width: 150px;
+  }
+  .plan-checklist li > .ws-text-link {
+    margin-left: auto;
+  }
+  .plan-add-item {
+    flex-wrap: wrap;
+  }
+  .plan-add-item input {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-dialog,
+  .plan-dialog-wide {
+    animation: none;
+  }
+  .plan-department-card {
+    transition: none;
+  }
+}
+

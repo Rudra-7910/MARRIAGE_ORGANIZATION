@@ -1,3 +1,4 @@
+import { OtpVerification } from "../features/auth/OtpVerification";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,14 +35,6 @@ export function LoginPage() {
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: login,
-    onSuccess: (user) => {
-      queryClient.clear();
-      queryClient.setQueryData(["auth-user"], user);
-      navigate(
-        teamInviteToken ? "/team-invites#" + teamInviteToken : returnTo,
-        { replace: true },
-      );
-    },
   });
   const {
     register,
@@ -53,6 +46,21 @@ export function LoginPage() {
     mode: "onSubmit",
   });
 
+  if (mutation.data)
+    return (
+      <OtpVerification
+        email={mutation.data.email}
+        onBack={() => mutation.reset()}
+        onVerified={(user) => {
+          queryClient.clear();
+          queryClient.setQueryData(["auth-user"], user);
+          navigate(
+            teamInviteToken ? "/team-invites#" + teamInviteToken : returnTo,
+            { replace: true },
+          );
+        }}
+      />
+    );
   return (
     <div className="login-page">
       <a href="#login-main" className="skip-link">
@@ -72,9 +80,7 @@ export function LoginPage() {
         <div className="login-card">
           <section className="login-form-panel" aria-labelledby="login-heading">
             <h1 id="login-heading">Welcome back.</h1>
-            <p className="login-intro">
-              Log in to manage your wedding plans.
-            </p>
+            <p className="login-intro">Log in to manage your wedding plans.</p>
             <form
               className="login-form"
               onSubmit={handleSubmit((values) => mutation.mutate(values))}
